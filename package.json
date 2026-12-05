@@ -1,0 +1,24 @@
+{
+  "name": "telegram-backup-auto-reply",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.test.mjs",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "telegram:check": "node --env-file-if-exists=.dev.vars scripts/telegram.mjs check",
+    "telegram:webhook": "node --env-file-if-exists=.dev.vars scripts/telegram.mjs set-webhook"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261202.1",
+    "esbuild": "0.28.2",
+    "miniflare": "5.20261201.0-beta",
+    "typescript": "7.0.2",
+    "wrangler": "4.171.0"
+  }
+}

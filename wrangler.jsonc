@@ -1,0 +1,22 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "telegram-backup-auto-reply",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-04",
+  "workers_dev": true,
+  "preview_urls": false,
+  "vars": {
+    "TELEGRAM_MAIN_USERNAME": "YOUR_TELEGRAM_MAIN_USERNAME",
+    "TELEGRAM_BACKUP_USERNAME": "YOUR_TELEGRAM_BACKUP_USERNAME"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "telegram-backup-auto-reply",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "triggers": { "crons": ["19 2 * * *"] },
+  "observability": { "enabled": false }
+}
